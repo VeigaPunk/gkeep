@@ -29,6 +29,7 @@ cd gkeep
 ```
 
 - Left click the chip: paste a note. **Paste**, **Save**, or Ctrl+Enter.
+- **Copy** (top left) puts the whole note on the clipboard through `wl-copy`, so it is still there after the post-it closes.
 - **All notes**, or right click the chip: the list.
 - Click a row to open that note. **Delete** asks you to click **Confirm**.
 

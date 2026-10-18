@@ -171,6 +171,10 @@ class Board:
         paste.add_css_class("ink")
         paste.connect("clicked", self.on_paste)
 
+        copy = Gtk.Button(label="Copy")
+        copy.add_css_class("ink")
+        copy.connect("clicked", self.on_copy)
+
         save = Gtk.Button(label="Save")
         save.add_css_class("ink")
         save.connect("clicked", self.on_save)
@@ -191,6 +195,7 @@ class Board:
 
         header = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         header.append(close)
+        header.append(copy)
         spacer = Gtk.Label()
         spacer.set_hexpand(True)
         header.append(spacer)
@@ -372,6 +377,25 @@ class Board:
         self.buffer.insert_at_cursor(text)
         self.hint.set_text("")
         self.view.grab_focus()
+
+    def on_copy(self, *_args) -> None:
+        body = self._body()
+        if not body:
+            self.hint.set_text("Nothing to copy")
+            return
+        # The window's own clipboard dies with this process; wl-copy keeps serving it.
+        try:
+            subprocess.run(
+                ["wl-copy", "--type", "text/plain;charset=utf-8"],
+                input=body.encode(),
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=5,
+            )
+        except (OSError, subprocess.SubprocessError):
+            self.view.get_clipboard().set(body)
+        self.hint.set_text("Copied")
 
     def on_save(self, *_args) -> None:
         body = self._body()
