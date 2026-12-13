@@ -73,6 +73,7 @@ if changed:
     waybar.write_text(text)
     print(f"backed up waybar config to {backup.name}")
 
+shutil.copyfile(root / "share/waybar/gkeep.svg", css.with_name("gkeep.svg"))
 style = css.read_text()
 snippet = (root / "share" / "waybar" / "gkeep.css").read_text().strip() + "\n"
 if "#custom-gkeep" not in style:

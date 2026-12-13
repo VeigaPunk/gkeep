@@ -45,7 +45,7 @@ BarWidget {
         try {
           const parsed = JSON.parse(line)
           if (parsed.text)
-            root.chip = parsed.text
+            root.chip = "\uf249 " + parsed.text
         } catch (error) {
         }
       }

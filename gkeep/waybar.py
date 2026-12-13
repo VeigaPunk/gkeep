@@ -6,13 +6,11 @@ import json
 
 from gkeep.notes import format_stamp, list_notes, parse_created, summary
 
-ICON = "\uf249"
-
 
 def payload() -> dict:
     notes = list_notes()
     count = len(notes)
-    text = f"{ICON} {count}"
+    text = str(count)
     if count == 0:
         tip = "Local notes\nClick to paste a note"
         kind = "empty"
