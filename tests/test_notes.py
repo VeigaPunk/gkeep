@@ -91,6 +91,12 @@ class NotesTest(unittest.TestCase):
             fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
             self.assertEqual(self.waybar_line()["text"], "1")
 
+    def test_corrupt_store_keeps_the_chip(self):
+        Path(os.environ["GKEEP_NOTES_PATH"]).write_text('{"version": 1, "notes": [', encoding="utf-8")
+        item = self.waybar_line()
+        self.assertEqual(item["class"], "error")
+        self.assertIn("JSONDecodeError", item["tooltip"])
+
 
 if __name__ == "__main__":
     unittest.main()
