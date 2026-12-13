@@ -100,12 +100,11 @@ def _locked(fn):
 
 
 def list_notes() -> list[dict]:
-    def read(path: Path) -> list[dict]:
-        notes = _load(path)
-        notes.sort(key=lambda note: note.get("created", ""), reverse=True)
-        return notes
-
-    return _locked(read)
+    # No lock: _write replaces the file atomically, so a reader always sees one whole version,
+    # and the waybar chip must never wait behind a writer.
+    notes = _load(notes_path())
+    notes.sort(key=lambda note: note.get("created", ""), reverse=True)
+    return notes
 
 
 def add_note(body: str, created: datetime | None = None) -> dict:

@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import fcntl
 import json
 import os
+import subprocess
 import tempfile
 import unittest
 from datetime import datetime, timezone
@@ -73,6 +75,21 @@ class NotesTest(unittest.TestCase):
         self.assertIn("1", item["text"])
         self.assertIn("remember the milk", item["tooltip"])
         self.assertRegex(item["tooltip"].splitlines()[1], r"\d{2}:\d{2} \[\d{2}:\d{2}\]")
+
+    def waybar_line(self) -> dict:
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "bin" / "gkeep"), "waybar"],
+            capture_output=True, text=True, timeout=10,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        return json.loads(result.stdout)
+
+    def test_waybar_reads_while_a_writer_holds_the_lock(self):
+        add_note("written before the lock")
+        path = Path(os.environ["GKEEP_NOTES_PATH"])
+        with path.with_name(path.name + ".lock").open("a+") as lock:
+            fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+            self.assertEqual(self.waybar_line()["text"], "1")
 
 
 if __name__ == "__main__":
