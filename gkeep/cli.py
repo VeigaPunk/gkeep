@@ -43,7 +43,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if cmd == "add":
         from gkeep.notes import add_note
-        from gkeep.ui import ping_waybar
+        from gkeep.waybar import ping_waybar
 
         body = " ".join(args[1:]) if len(args) > 1 else sys.stdin.read()
         try:
