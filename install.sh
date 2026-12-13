@@ -57,6 +57,7 @@ if '"custom/gkeep"' not in text:
     "interval": 30,
     "signal": 12,
     "tooltip": true,
+    "exec-on-event": false,
     "format": "{}",
     "on-click": "~/.local/bin/gkeep capture",
     "on-click-right": "~/.local/bin/gkeep list"
